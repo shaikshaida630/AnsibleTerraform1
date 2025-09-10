@@ -1,13 +1,11 @@
 provider "aws" {
-  region = "us-east-1"  # Aap apni region set kar sakte ho
+  region = "us-east-1"
 }
 
 resource "aws_instance" "example" {
-  ami           = "ami-0c55b159cbfafe1f0"  # Amazon Linux 2 AMI, region ke hisaab se change ho sakta hai
+  ami           = "ami-0023921b4fcd5382b"  # Correct and available AMI ID
   instance_type = "t2.micro"
-
-  # SSH ke liye key name dalenge (jo AWS console mein pehle create karte hain)
-  key_name = "your-key-name"
+  key_name      = "ansible_key"
 
   tags = {
     Name = "MyFirstEC2Instance"
